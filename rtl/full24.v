@@ -1,0 +1,55 @@
+module order_tag(input [95:0] words, output reg [3:0] tag);
+  wire [23:0] k0 = {words[23], words[22], words[21], words[20], words[19], words[18], words[17], words[16], words[15], words[14], words[13], words[12], words[11], words[10], words[9], words[8], words[7], words[6], words[5], words[4], words[3], words[2], words[1], words[0]};
+  wire [23:0] k1 = {words[47], words[46], words[45], words[44], words[43], words[42], words[41], words[40], words[39], words[38], words[37], words[36], words[35], words[34], words[33], words[32], words[31], words[30], words[29], words[28], words[27], words[26], words[25], words[24]};
+  wire [23:0] k2 = {words[71], words[70], words[69], words[68], words[67], words[66], words[65], words[64], words[63], words[62], words[61], words[60], words[59], words[58], words[57], words[56], words[55], words[54], words[53], words[52], words[51], words[50], words[49], words[48]};
+  wire [23:0] k3 = {words[95], words[94], words[93], words[92], words[91], words[90], words[89], words[88], words[87], words[86], words[85], words[84], words[83], words[82], words[81], words[80], words[79], words[78], words[77], words[76], words[75], words[74], words[73], words[72]};
+  wire [5:0] pattern = {(k2 < k3), (k1 < k3), (k1 < k2), (k0 < k3), (k0 < k2), (k0 < k1)};
+  always @* case (pattern)
+    6'd63, 6'd1: tag = 4'd0;
+    6'd53, 6'd7: tag = 4'd1;
+    6'd60, 6'd8: tag = 4'd2;
+    6'd24, 6'd11: tag = 4'd3;
+    6'd3, 6'd26: tag = 4'd4;
+    6'd33, 6'd31: tag = 4'd5;
+    6'd15, 6'd37: tag = 4'd6;
+    6'd39, 6'd52: tag = 4'd7;
+    6'd30, 6'd55: tag = 4'd8;
+    6'd10, 6'd56: tag = 4'd9;
+    6'd0: tag = 4'd10;
+    6'd32: tag = 4'd11;
+    6'd48: tag = 4'd12;
+    6'd62: tag = 4'd13;
+    default: tag = 4'd0;
+  endcase
+endmodule
+module restore(input [95:0] seen,input [15:0] crc,input [3:0] tag,output [95:0] restored);
+  wire [95:0] cand0 = {seen[72 +: 24], seen[48 +: 24], seen[24 +: 24], seen[0 +: 24]};
+  wire [3:0] tag0;
+  order_tag t0(cand0,tag0);
+  wire match0 = (tag0 == tag);
+  wire [95:0] cand1 = {seen[72 +: 24], seen[48 +: 24], seen[0 +: 24], seen[24 +: 24]};
+  wire [3:0] tag1;
+  order_tag t1(cand1,tag1);
+  wire match1 = (tag1 == tag);
+  wire [95:0] cand2 = {seen[72 +: 24], seen[0 +: 24], seen[24 +: 24], seen[48 +: 24]};
+  wire [3:0] tag2;
+  order_tag t2(cand2,tag2);
+  wire match2 = (tag2 == tag);
+  wire [95:0] cand3 = {seen[0 +: 24], seen[48 +: 24], seen[24 +: 24], seen[72 +: 24]};
+  wire [3:0] tag3;
+  order_tag t3(cand3,tag3);
+  wire match3 = (tag3 == tag);
+  wire [95:0] cand4 = {seen[72 +: 24], seen[24 +: 24], seen[48 +: 24], seen[0 +: 24]};
+  wire [3:0] tag4;
+  order_tag t4(cand4,tag4);
+  wire match4 = (tag4 == tag);
+  wire [95:0] cand5 = {seen[24 +: 24], seen[48 +: 24], seen[72 +: 24], seen[0 +: 24]};
+  wire [3:0] tag5;
+  order_tag t5(cand5,tag5);
+  wire match5 = (tag5 == tag);
+  wire [95:0] cand6 = {seen[48 +: 24], seen[72 +: 24], seen[24 +: 24], seen[0 +: 24]};
+  wire [3:0] tag6;
+  order_tag t6(cand6,tag6);
+  wire match6 = (tag6 == tag);
+  assign restored = (cand0 & {96{match0}}) | (cand1 & {96{match1}}) | (cand2 & {96{match2}}) | (cand3 & {96{match3}}) | (cand4 & {96{match4}}) | (cand5 & {96{match5}}) | (cand6 & {96{match6}});
+endmodule

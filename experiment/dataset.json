@@ -1,0 +1,43 @@
+{
+  "record": "https://zenodo.org/records/10106181",
+  "license": "CC BY 4.0",
+  "authors": [
+    "Bert De Coensel",
+    "Dick Botteldooren",
+    "Sun Kang",
+    "Timothy Van Renterghem"
+  ],
+  "development": [
+    "R0001",
+    "R0051",
+    "R0081"
+  ],
+  "selection": "All non-metadata ambisonic WAV members of the three listed archives. No file or window exclusion based on content. Analyze boundaries within one recording only.",
+  "checks": [
+    "CRC-consistent payload counts per frame and per aligned block of up to two frames",
+    "ambiguous mapping and changed payload windows at every offset for lengths 2, 3, 4 and 8"
+  ],
+  "archives": [
+    {
+      "name": "ambisonics_1to50.zip",
+      "size": 1559253610,
+      "md5": "8dec2902ba4addfa07c70bed5c17a673"
+    },
+    {
+      "name": "ambisonics_51to80.zip",
+      "size": 943049842,
+      "md5": "16d4b104f86a68e568824d169c027616"
+    },
+    {
+      "name": "ambisonics_81to133.zip",
+      "size": 1652403563,
+      "md5": "de6454d97217bfce19faca104857b348"
+    }
+  ],
+  "generators": [
+    "0x10117",
+    "0x11021",
+    "0x18005",
+    "0x1002d"
+  ]
+}
