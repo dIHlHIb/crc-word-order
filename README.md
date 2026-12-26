@@ -6,6 +6,10 @@ For four 24-bit words, the minimum supplementary binary-linear width is **32 + d
 
 [Technical note (PDF)](output/pdf/fixed-crc-word-swaps.pdf) · [Proof and references (text)](NOTE.md) · [Certificate table](certificates/crc16-w24.csv) · [Review record](REVIEW.md)
 
+## Lean proofs
+
+Lean 4.19.0 proves the unrestricted minimum of 12 symbols and the binary-linear minimum of 32 + deg gcd(g, x^48 + 1) for every allowed generator. The general lower bound, the recovery criterion and the certificate checker use only the kernel. The full family upper bound uses eight named native computations for the 32,768 witnesses. The three examples in the note also have separate kernel-only proofs. Lean does not cover other word widths, the histogram, agreement of its polynomial CRC with external serial implementations or files, the RTL or the recording study. See [Lean status](STATUS.md) for proof names, trust assumptions and the check command (`sh check.sh`).
+
 ## Reproduce
 
 From the repository root, with Make and Python 3.10+ (standard library only), run
