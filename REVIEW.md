@@ -15,3 +15,11 @@ This candidate contains a mathematical note, a certificate for each of the 32,76
 To challenge the main claim, start with sections 2 and 3 of the [note](NOTE.md). The two steps worth independent scrutiny are the reduction from pairs of possible source frames to seven difference spaces, and whether full rank on each space certifies correction even with repeated words. The finite check and independent sample computation can be run with `make check`. Run `make regenerate` to reproduce the full table and `make rtl` to check the actual decoder.
 
 The recording study uses computed frame CRCs and simulated reorderings. Its counts concern the specified candidate-index coding rule. No board measurements, timing claims or real-world fault-rate estimates are part of this candidate. The experiment README identifies the data authors and the original deposit.
+
+## Extension: detection and arbitrary reordering (28 December 2026)
+
+AI systems produced the extension in [EXTENSION.md](EXTENSION.md). An independent AI review followed the internal checks below. There has been no human review.
+- Exhaustive enumeration covered 19 small parameter sets and included a search over arbitrary lane functions in 9 of them.
+- CRC ranks and polynomial gcd calculations agreed for all 32,768 generators.
+- A separate checker verified the 3-to-8-lane label tables.
+- Kernel-only Lean proofs established the three worked numbers (2, 9 and 57 bits).

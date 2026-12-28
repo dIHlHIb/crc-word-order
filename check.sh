@@ -84,8 +84,11 @@ cp lean/*.lean "$tmp/"
         Polynomial.c Bound.c Second.c Gcd.c Eliminate.c Verify.c -lleanshared -o Verify.so
     for unit in $blocks; do build "$unit" --plugin=./Verify.so; done
     build Family
-    for unit in G10001 G10003 G10117; do build "$unit"; done
+    for unit in G10001 G10003 G10117 Detect Reorder; do build "$unit"; done
     mutate Minimum '/^theorem minimum /s/12 ≤ N/13 ≤ N/'
     mutate Minimum '/^theorem bits /s/4 ≤ b/3 ≤ b/'
     mutate Family '/^theorem linear_minimum /s/32 + gcdDegree/31 + gcdDegree/'
+    mutate Detect '/^    (h : Detects 0x10117 (LaneXor f)) : 9 ≤ k/s/9 ≤ k/10 ≤ k/'
+    mutate Detect '/^    (∃ tag : Message → Fin N, Detects g tag) ↔ 4 ≤ N/s/4 ≤ N/5 ≤ N/'
+    mutate Reorder '/^theorem reorder_minimum /s/57 ≤ n/58 ≤ n/'
 )

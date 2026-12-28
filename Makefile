@@ -8,6 +8,8 @@ check:
 	$(PYTHON) verify.py
 	$(PYTHON) tools/crosscheck.py
 	$(PYTHON) experiment/check.py
+	$(PYTHON) tools/extension_check.py
+	$(PYTHON) tools/order_attack.py
 
 regenerate:
 	mkdir -p build
